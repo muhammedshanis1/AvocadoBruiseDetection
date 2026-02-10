@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Avocado Bruise Detection • Hyperspectral + ML</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Avocado Bruise Detection</h1>
+          <p>Hyperspectral Imaging • Machine Learning</p>
+        </div>
+      </div>
+
+      <div class="stepper" aria-label="Progress">
+        <div class="step active" data-step="1"><span class="dot"></span> Overview</div>
+        <div class="step" data-step="2"><span class="dot"></span> Upload</div>
+        <div class="step" data-step="3"><span class="dot"></span> Insights</div>
+      </div>
+    </header>
+
+    <!-- PAGE 1 -->
+    <main class="page active" id="page-1">
+      <section class="hero">
+        <div class="kicker">
+          <span class="pill pill-info">🔬 Hyperspectral Imaging</span>
+          <span class="pill pill-ok">✨ Machine Learning</span>
+          <span class="pill">🥑 Bruise Detection</span>
+        </div>
+
+        <h2 class="title">
+          Detect bruises in avocados using <span>hyperspectral imaging</span>
+        </h2>
+
+        <p class="subtitle">
+          This website guides you through a 3-step workflow: overview → upload ENVI files (.hdr + .img) → insights & output.
+        </p>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="go-upload">
+            Start • Upload Data →
+          </button>
+          <button class="btn btn-ghost" id="scroll-about">
+            Learn More
+          </button>
+        </div>
+      </section>
+
+      <section class="grid cols-3">
+        <div class="card">
+          <h3>What is hyperspectral?</h3>
+          <p>
+            Hyperspectral imaging captures many spectral bands per pixel. This helps reveal subtle changes that may
+            not be visible in regular RGB images—useful for detecting bruises beneath the peel.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>How ML helps</h3>
+          <p>
+            Machine learning can learn spectral/spatial patterns. With preprocessing (normalization, band selection,
+            denoising), models can classify pixels or segment bruised regions.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>What you’ll see</h3>
+          <p>
+            Upload .hdr and .img files and view extracted header values and basic insights.
+            Later, this will display real bruise detection results from the processing pipeline.
+          </p>
+        </div>
+      </section>
+
+      <section class="card about" id="about">
+        <div class="about-left">
+          <h3>Project Credits</h3>
+          <p class="muted">
+            Project done by <b>Adhil PT</b>, <b>Muhammed Shanis</b>, <b>Paul Jimmy</b>, <b>Vishnu TS</b>
+          </p>
+          <p class="muted">
+            Under the guidance of <b>Dr. Shihabudheen K.V</b>
+          </p>
+        </div>
+        <div class="about-right">
+          <span class="pill">📱 Responsive</span>
+          <span class="pill">🎞️ Animated</span>
+          <span class="pill">🧩 Easy to extend</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- PAGE 2 -->
+    <main class="page" id="page-2">
+      <section class="topbar">
+        <div>
+          <div class="small-muted">Page 2 of 3</div>
+          <h2 class="page-title">Upload Hyperspectral Files</h2>
+          <p class="muted">Upload ENVI files: <b>.hdr</b> (metadata) + <b>.img</b> (cube data)</p>
+        </div>
+        <button class="btn btn-ghost" id="back-to-1">← Back</button>
+      </section>
+
+      <section class="card dropzone" id="dropzone">
+        <div class="drop-left">
+          <div class="icon-box">⬆️</div>
+          <div>
+            <h3>Drag & drop files here</h3>
+            <p class="muted">Or use the buttons. Works on mobile and desktop.</p>
+
+            <div class="file-pills">
+              <span class="pill" id="hdr-pill">📄 .hdr missing</span>
+              <span class="pill" id="img-pill">🖼️ .img missing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="drop-right">
+          <input id="hdr-input" type="file" accept=".hdr" hidden />
+          <input id="img-input" type="file" accept=".jpg,.jpeg,.png" hidden />
+
+          <button class="btn btn-ghost" id="pick-hdr">Choose .hdr</button>
+          <button class="btn btn-ghost" id="pick-img">Choose .img</button>
+          <button class="btn btn-primary" id="go-insights" disabled>Analyze →</button>
+        </div>
+
+        <div class="alert" id="upload-error" hidden></div>
+      </section>
+
+      <section class="card">
+        <h3>Upload Notes</h3>
+        <p class="muted">
+          After uploading both files, click <b>Analyze</b> to view insights.
+          This stage validates basic metadata and shows a placeholder output section.
+        </p>
+      </section>
+    </main>
+
+    <!-- PAGE 3 -->
+    <main class="page" id="page-3">
+      <section class="topbar">
+        <div>
+          <div class="small-muted">Page 3 of 3</div>
+          <h2 class="page-title">Insights & Output</h2>
+          <p class="muted">Shows extracted ENVI header information and a placeholder output section.</p>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-ghost" id="back-to-2">← Back</button>
+          <button class="btn btn-ghost" id="reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="grid cols-3">
+        <div class="card">
+          <h3>Uploaded Files</h3>
+          <div id="files-panel" class="muted">No files yet.</div>
+        </div>
+
+        <div class="card">
+          <h3>Cube Metadata</h3>
+          <div id="meta-panel" class="muted">No metadata yet.</div>
+        </div>
+
+        <div class="card">
+          <h3>Output (Placeholder)</h3>
+          <div id="output-panel" class="muted">
+            Later this section will show actual bruise detection output such as confidence score,
+            bruise location map, spectral plots, and report export options.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Future integration (later)</h3>
+        <p class="muted">
+          ✅ Preprocessing • ✅ Band selection • ✅ Model inference (SVM/CNN) • ✅ Bruise mask overlay • ✅ Export report
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
